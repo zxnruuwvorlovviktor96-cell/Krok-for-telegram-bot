@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krok — польский</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, brisk coach in your pocket
+   IDEA: a deck of Polish flashcards and a stamped exam ticket
+   PICTURE: the working card itself, large, with a crimson strip
+   COLOUR+TYPE: Polish white and crimson #d4213d, ink #1b1d24; Rubik (Cyrillic + Polish letters)
+   LAYOUT: app shell — top bar, one view, bottom tabs */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#14151a);--card:light-dark(#fff,#1f2128);--ink:light-dark(#1b1d24,#f1efeb);--mute:light-dark(#6b6e78,#9a9da8);--red:#d4213d;--red2:light-dark(#fbe3e7,#3a1d24);--line:light-dark(#e6e2dc,#2c2f37);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e2f4ea,#16301f);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde7e5,#3b1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mute{color:var(--mute)}.c{text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px 8px;max-width:640px;margin:0 auto}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--red);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none}
+.top h1{font-size:21px;margin:0;line-height:1.1}
+.top small{display:block;color:var(--mute);font-size:13px}
+.streak{margin-left:auto;font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.streak b{display:block;font-size:22px;line-height:1;color:var(--red)}
+main{max-width:640px;margin:0 auto;padding:6px 16px calc(100px + env(safe-area-inset-bottom))}
+h2{font-size:24px;line-height:1.1;margin:10px 0 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 15px;min-height:40px;font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;margin-bottom:12px}
+.tog{border:1px solid var(--red);color:var(--red);background:transparent;border-radius:10px;padding:8px 12px;font-weight:500;min-height:40px;white-space:nowrap}
+.card{position:relative;background:var(--card);border-radius:22px;min-height:300px;padding:40px 22px 26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(0,0,0,.35);overflow:hidden;cursor:pointer;border:1px solid var(--line)}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:var(--red)}
+.tag{position:absolute;top:22px;left:20px;font-size:13px;color:var(--mute)}
+.word{font-size:clamp(30px,9vw,44px);font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+.ans{margin-top:16px;padding-top:16px;border-top:2px dashed var(--line);font-size:24px;color:var(--red);font-weight:500;width:100%}
+.hint{margin-top:14px;color:var(--mute);font-size:14px}
+.spk{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--red2);color:var(--red);display:grid;place-items:center}
+.spk.in{position:static;flex:none}
+.acts{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;min-height:52px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:17px;padding:0 16px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 22px;text-align:center}
+.seal{width:64px;height:64px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;margin:0 auto 12px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .3s}
+.txt{margin:0 0 14px;padding:14px 16px;background:var(--red2);border-radius:14px;font-size:15px}
+.q{font-size:20px;font-weight:500;margin:0 0 14px;line-height:1.35}
+.opt{display:block;width:100%;text-align:left;min-height:52px;padding:12px 16px;margin-bottom:10px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:17px}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:500}
+.opt.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.exp{border-left:4px solid var(--red);padding:8px 14px;margin:6px 0 14px;font-size:15px;background:var(--card);border-radius:0 12px 12px 0}
+.big{font-size:56px;font-weight:800;line-height:1;color:var(--red)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.srch{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px;margin-bottom:6px}
+.ph{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ph b{display:block;font-weight:500;font-size:17px}.ph span{color:var(--mute);font-size:15px}
+.sec{font-size:13px;color:var(--red);font-weight:700;margin:18px 0 0}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 18px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px}
+.stat b{display:block;font-size:28px;line-height:1.1}.stat span{font-size:13px;color:var(--mute)}
+.lv{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
+.lv .bar{margin:0}.lv em{font-style:normal;text-align:right}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{flex:1;max-width:160px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);padding:6px 0;min-height:52px}
+.tabs button.on{color:var(--red);font-weight:500}
+</style>
+<header class="top">
+ <div class="logo">K</div>
+ <div><h1>Krok</h1><small id="hello">Польский шаг за шагом</small></div>
+ <div class="streak"><b id="streak">0</b>дней подряд</div>
+</header>
+<main id="app"><p class="mute">Загрузка…</p></main>
+<nav class="tabs" id="tabs">
+ <button data-tab="learn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Карточки</button>
+ <button data-tab="exam"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg>Экзамен</button>
+ <button data-tab="phr"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Фразы</button>
+ <button data-tab="prog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V12M12 20V5M19 20v-6"/></svg>Прогресс</button>
+</nav>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+{
+const W=[
+['cześć','привет','Основы'],['dzień dobry','добрый день','Основы'],['dziękuję','спасибо','Основы'],['proszę','пожалуйста','Основы'],['przepraszam','извините','Основы'],['tak','да','Основы'],['nie','нет','Основы'],['do widzenia','до свидания','Основы'],
+['praca','работа','Работа'],['zmiana','смена','Работа'],['kierownik','начальник','Работа'],['brygadzista','бригадир','Работа'],['magazyn','склад','Работа'],['wypłata','зарплата','Работа'],['umowa','договор','Работа'],['urlop','отпуск','Работа'],['nadgodziny','сверхурочные','Работа'],['przerwa','перерыв','Работа'],
+['mieszkanie','квартира','Быт'],['czynsz','квартплата','Быт'],['sklep','магазин','Быт'],['lekarz','врач','Быт'],['apteka','аптека','Быт'],['bilet','билет','Быт'],['przystanek','остановка','Быт'],['pieniądze','деньги','Быт'],
+['dzisiaj','сегодня','Время'],['jutro','завтра','Время'],['wczoraj','вчера','Время'],['rano','утром','Время'],['wieczorem','вечером','Время'],['tydzień','неделя','Время'],['godzina','час','Время'],['zawsze','всегда','Время'],
+['być','быть','Глаголы'],['mieć','иметь','Глаголы'],['pracować','работать','Глаголы'],['mówić','говорить','Глаголы'],['rozumieć','понимать','Глаголы'],['chcieć','хотеть','Глаголы'],['iść','идти','Глаголы'],['płacić','платить','Глаголы']];
+const CATS=['Все','Основы','Работа','Быт','Время','Глаголы'];
+const R='Uwaga! Od poniedziałku 15 grudnia zmiana poranna zaczyna się o 5:30, a nie o 6:00. Przerwa śniadaniowa bez zmian: od 9:00 do 9:15.';
+const Q=[
+{q:'Wczoraj ___ do kina.',o:['idę','poszedłem','pójdę'],a:1,e:'«Wczoraj» — вчера, значит нужно прошедшее время: poszedłem (я пошёл).',k:'Прошедшее время'},
+{q:'Nie mam ___ .',o:['czas','czasu','czasem'],a:1,e:'После отрицания «nie mam» существительное стоит в родительном падеже (dopełniacz): czasu.',k:'Падежи: dopełniacz'},
+{q:'Rozmawiam z ___ .',o:['brat','brata','bratem'],a:2,e:'«z» в значении «с кем-то» требует творительного падежа (narzędnik): z bratem.',k:'Падежи: narzędnik'},
+{q:'Mieszkam w ___ .',o:['Poznań','Poznaniu','Poznania'],a:1,e:'«w» + место отвечает на вопрос «где?» — предложный падеж (miejscownik): w Poznaniu.',k:'Падежи: miejscownik'},
+{q:'Jutro ___ do pracy na szóstą.',o:['przyjdę','przyszedłem','przychodziłem'],a:0,e:'«Jutro» — завтра, нужно будущее время совершенного вида: przyjdę.',k:'Будущее время'},
+{q:'To jest książka ___ .',o:['moja siostra','mojej siostry','moją siostrą'],a:1,e:'Принадлежность (чья?) — родительный падеж: książka mojej siostry.',k:'Падежи: dopełniacz'},
+{q:'Czy mogę ___ kartą?',o:['zapłacić','zapłacę','płacę'],a:0,e:'После «mogę» (могу) идёт инфинитив: mogę zapłacić.',k:'Инфинитив'},
+{q:'Kupiłem dwa ___ .',o:['bilety','biletów','bilet'],a:0,e:'После 2, 3, 4 — именительный падеж множественного числа: dwa bilety.',k:'Числительные'},
+{q:'Kupiłem pięć ___ .',o:['bilety','biletów','biletami'],a:1,e:'После 5 и больше — родительный падеж множественного числа: pięć biletów.',k:'Числительные'},
+{q:'Proszę ___ drzwi.',o:['zamknij','zamknąć','zamyka'],a:1,e:'Вежливая просьба «Proszę + инфинитив»: Proszę zamknąć drzwi.',k:'Вежливые формы'},
+{t:R,q:'O której zaczyna się zmiana poranna od 15 grudnia?',o:['O 6:00','O 5:30','O 6:30'],a:1,e:'В тексте: «zaczyna się o 5:30, a nie o 6:00».',k:'Чтение'},
+{t:R,q:'Co się nie zmienia?',o:['Przerwa śniadaniowa','Godzina rozpoczęcia zmiany','Nic się nie zmienia'],a:0,e:'«Przerwa śniadaniowa bez zmian» — перерыв на завтрак остаётся без изменений.',k:'Чтение'},
+{q:'Gdybym miał więcej czasu, ___ się więcej.',o:['uczyłbym','uczę','będę uczył'],a:0,e:'«Gdybym» — «если бы», дальше условное наклонение (tryb przypuszczający): uczyłbym.',k:'Условное наклонение'},
+{q:'Ten film jest ___ niż tamten.',o:['ciekawy','ciekawszy','najciekawszy'],a:1,e:'«niż» — «чем», нужна сравнительная степень: ciekawszy.',k:'Степени сравнения'},
+{q:'Czy pani ___ po polsku?',o:['mówisz','mówi','mówicie'],a:1,e:'С вежливым «pan / pani» глагол стоит в 3-м лице: pani mówi.',k:'Вежливые формы'},
+{q:'Dzwonię ___ pana w sprawie ogłoszenia.',o:['do','na','w'],a:0,e:'«dzwonić do kogoś» — звонить кому-то: dzwonię do pana.',k:'Предлоги'}];
+const P=[
+{s:'Работа',l:[['O której zaczynam jutro?','Во сколько я завтра начинаю?'],['Czy mogę wziąć dzień wolny?','Могу я взять выходной?'],['Nie rozumiem, może pan powtórzyć?','Не понимаю, можете повторить?'],['Skończył się materiał na linii.','На линии закончился материал.'],['Źle się czuję, muszę iść do domu.','Мне плохо, мне нужно домой.']]},
+{s:'Ужонд',l:[['Chciałbym złożyć wniosek o kartę pobytu.','Я хотел бы подать заявление на карту побыту.'],['Jakie dokumenty są potrzebne?','Какие документы нужны?'],['Kiedy mogę odebrać decyzję?','Когда я могу забрать решение?'],['Czy mogę umówić się na wizytę?','Можно записаться на приём?']]},
+{s:'Врач',l:[['Boli mnie głowa.','У меня болит голова.'],['Mam gorączkę.','У меня температура.'],['Potrzebuję zwolnienia lekarskiego.','Мне нужен больничный.'],['Czy ten lek jest na receptę?','Это лекарство по рецепту?']]},
+{s:'Магазин и жильё',l:[['Ile to kosztuje?','Сколько это стоит?'],['Czy mogę zapłacić kartą?','Можно оплатить картой?'],['Szukam mieszkania do wynajęcia.','Я ищу квартиру в аренду.'],['Czy opłaty są wliczone w czynsz?','Коммунальные включены в аренду?']]}];
+const INT=[0,1,2,4,8,16];
+const $=id=>document.getElementById(id);
+const h=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let st={s:{},best:0,last:null,streak:0,day:0,t:0};
+try{const v=localStorage.getItem('krok');if(v)st=Object.assign(st,JSON.parse(v))}catch(e){}
+const tg=window.Telegram&&window.Telegram.WebApp;
+const ver=v=>{try{return !!(tg&&tg.initData&&tg.isVersionAtLeast(v))}catch(e){return false}};
+function save(){st.t=Date.now();const v=JSON.stringify(st);try{localStorage.setItem('krok',v)}catch(e){}if(ver('6.9'))try{tg.CloudStorage.setItem('krok',v)}catch(e){}}
+function haptic(k){if(ver('6.1'))try{tg.HapticFeedback.notificationOccurred(k)}catch(e){}}
+function touch(){const d=today();if(st.day===d)return;st.streak=st.day===d-1?st.streak+1:1;st.day=d}
+const canSay='speechSynthesis' in window;
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const ICO='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';
+const spk=(t,cls='')=>canSay?`<button class="spk ${cls}" data-act="say" data-t="${h(t)}" aria-label="Послушать">${ICO}</button>`:'';
+const CHECK='<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>';
+
+let tab='learn',cat='Все',dir='pl',queue=null,flip=false,ex=null,pq='',ask=false;
+const inCat=()=>W.map((w,i)=>i).filter(i=>cat==='Все'||W[i][2]===cat);
+function build(){const d=today(),ids=inCat();queue=[...shuffle(ids.filter(i=>st.s[i]&&st.s[i].d<=d)),...shuffle(ids.filter(i=>!st.s[i]))].slice(0,15);flip=false}
+
+function learn(){
+ if(!queue)build();
+ const d=today(),ids=inCat(),nDue=ids.filter(i=>st.s[i]&&st.s[i].d<=d).length,nNew=ids.filter(i=>!st.s[i]).length;
+ let o=`<div class="chips">${CATS.map(c=>`<button class="chip${c===cat?' on':''}" data-act="cat" data-c="${h(c)}">${h(c)}</button>`).join('')}</div>
+ <div class="row"><span class="mute">К повторению: <b>${nDue}</b> · Новых: <b>${nNew}</b></span><button class="tog" data-act="dir">${dir==='pl'?'PL → RU':'RU → PL'}</button></div>`;
+ if(!queue.length)return o+`<div class="empty"><div class="seal">${CHECK}</div><h2>На сегодня всё</h2><p class="mute">Карточки этой темы повторены. Возвращайся завтра или выбери другую тему.</p><button class="btn" data-act="more">Начать заново</button></div>`;
+ const w=W[queue[0]],f=dir==='pl'?w[0]:w[1],b=dir==='pl'?w[1]:w[0];
+ return o+`<div class="card" data-act="flip"><span class="tag">${h(w[2])}</span>${spk(w[0])}<div class="word">${h(f)}</div>${flip?`<div class="ans">${h(b)}</div>`:'<div class="hint">Нажми, чтобы увидеть перевод</div>'}</div>
+ <div class="acts">${flip?'<button class="btn ghost" data-act="no">Не помню</button><button class="btn" data-act="yes">Помню</button>':'<button class="btn" data-act="flip">Показать перевод</button>'}</div>
+ <p class="mute c">Осталось в сессии: ${queue.length}</p>`;
+}
+function grade(ok){const i=queue.shift(),d=today(),c=st.s[i]||{b:0,d};if(ok){c.b=Math.min(c.b+1,5);c.d=d+INT[c.b]}else{c.b=0;c.d=d;queue.push(i)}st.s[i]=c;touch();save();haptic(ok?'success':'warning');flip=false}
+
+function exam(){
+ if(!ex)return `<h2>Пробный тест B1</h2><p>10 случайных заданий по грамматике и чтению, в стиле государственного экзамена B1. После каждого ответа — объяснение на русском.</p>
+ <div class="stat"><div><b>${st.best}/10</b><span>лучший результат</span></div><div><b>${st.last==null?'—':st.last+'/10'}</b><span>последний</span></div><div><b>${Q.length}</b><span>заданий в базе</span></div></div>
+ <button class="btn" style="width:100%" data-act="start">Начать тест</button><p class="note">Задания составлены для тренировки, это не официальные материалы экзамена.</p>`;
+ const n=ex.qs.length;
+ if(ex.n>=n){const s=ex.sc,v=s>=8?'Отличный уровень — так держать!':s>=6?'Хорошо, но есть что подтянуть.':'Нужно больше практики — ты справишься.';
+  const k=[...new Set(ex.wrong)];
+  return `<div class="empty"><div class="big">${s}/${n}</div><h2>${v}</h2>${k.length?`<p class="mute">Повтори темы: ${k.map(h).join(', ')}</p>`:'<p class="mute">Без единой ошибки!</p>'}<div class="acts"><button class="btn ghost" data-act="quit">Выйти</button><button class="btn" data-act="start">Ещё раз</button></div></div>`}
+ const q=Q[ex.qs[ex.n]],p=ex.pick;
+ return `<div class="row"><b>Вопрос ${ex.n+1} из ${n}</b><span class="mute">Верно: ${ex.sc}</span></div><div class="bar"><i style="width:${ex.n/n*100}%"></i></div>
+ ${q.t?`<blockquote class="txt">${h(q.t)}</blockquote>`:''}<p class="q">${h(q.q)}</p>
+ ${q.o.map((t,i)=>`<button class="opt${p==null?'':i===q.a?' ok':i===p?' bad':''}" data-act="pick" data-i="${i}" ${p==null?'':'disabled'}>${h(t)}</button>`).join('')}
+ ${p==null?'':`<div class="exp"><b>${p===q.a?'Верно!':'Не совсем.'}</b> ${h(q.e)}</div><button class="btn" style="width:100%" data-act="next">${ex.n+1<n?'Дальше':'Результат'}</button>`}`;
+}
+
+function plist(){const s=pq.trim().toLowerCase();let o='';for(const g of P){const l=g.l.filter(x=>!s||x[0].toLowerCase().includes(s)||x[1].toLowerCase().includes(s));if(!l.length)continue;
+ o+=`<p class="sec">${h(g.s)}</p>`+l.map(x=>`<div class="ph"><div style="flex:1"><b>${h(x[0])}</b><span>${h(x[1])}</span></div>${spk(x[0],'in')}</div>`).join('')}
+ return o||'<p class="mute">Ничего не найдено.</p>'}
+const phr=()=>`<h2>Фразы на каждый день</h2><input class="srch" id="pq" type="search" placeholder="Поиск по-русски или по-польски" value="${h(pq)}"><div id="plist">${plist()}</div>`;
+
+function prog(){
+ const v=Object.values(st.s),lv=[['Новые',W.length-v.length],['Учу (1–2)',v.filter(c=>c.b<=2).length],['Знаю (3–4)',v.filter(c=>c.b>=3&&c.b<=4).length],['Выучено',v.filter(c=>c.b===5).length]];
+ return `<h2>Твой прогресс</h2><div class="stat"><div><b>${v.filter(c=>c.b>=3).length}</b><span>слов знаешь</span></div><div><b>${showStreak()}</b><span>дней подряд</span></div><div><b>${st.best}/10</b><span>лучший тест</span></div></div>
+ ${lv.map(x=>`<div class="lv"><span>${x[0]}</span><div class="bar"><i style="width:${x[1]/W.length*100}%"></i></div><em>${x[1]}</em></div>`).join('')}
+ <p class="note">Слова повторяются по интервалам: 1, 2, 4, 8 и 16 дней. Если забыл — карточка возвращается в начало.${ver('6.9')?' Прогресс сохраняется в Telegram и доступен на всех твоих устройствах.':''}</p>
+ <div style="margin-top:22px">${ask?'<p>Точно сбросить весь прогресс?</p><div class="acts"><button class="btn ghost" data-act="noreset">Отмена</button><button class="btn" data-act="reset">Сбросить</button></div>':'<button class="btn ghost" style="width:100%" data-act="askreset">Сбросить прогресс</button>'}</div>`;
+}
+
+const showStreak=()=>st.day>=today()-1?st.streak:0;
+function render(){$('app').innerHTML=tab==='learn'?learn():tab==='exam'?exam():tab==='phr'?phr():prog();
+ for(const b of document.querySelectorAll('#tabs button'))b.classList.toggle('on',b.dataset.tab===tab);$('streak').textContent=showStreak()}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;ask=false;render();scrollTo(0,0)});
+$('app').addEventListener('input',e=>{if(e.target.id==='pq'){pq=e.target.value;$('plist').innerHTML=plist()}});
+$('app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='say'){e.stopPropagation();say(b.dataset.t);return}
+ if(a==='cat'){cat=b.dataset.c;queue=null}
+ else if(a==='dir'){dir=dir==='pl'?'ru':'pl';flip=false}
+ else if(a==='flip')flip=true;
+ else if(a==='yes')grade(true);else if(a==='no')grade(false);
+ else if(a==='more')build();
+ else if(a==='start')ex={qs:shuffle(Q.map((q,i)=>i)).slice(0,10),n:0,sc:0,pick:null,wrong:[]};
+ else if(a==='pick'){if(ex.pick!=null)return;const i=+b.dataset.i,q=Q[ex.qs[ex.n]];ex.pick=i;if(i===q.a){ex.sc++;haptic('success')}else{ex.wrong.push(q.k);haptic('error')}}
+ else if(a==='next'){ex.n++;ex.pick=null;if(ex.n>=ex.qs.length){st.last=ex.sc;st.best=Math.max(st.best,ex.sc);touch();save()}}
+ else if(a==='quit')ex=null;
+ else if(a==='askreset')ask=true;else if(a==='noreset')ask=false;
+ else if(a==='reset'){st={s:{},best:0,last:null,streak:0,day:0,t:0};save();ask=false;queue=null;ex=null}
+ render()});
+
+if(tg){try{tg.ready();tg.expand();if(tg.initData&&tg.colorScheme)document.documentElement.dataset.theme=tg.colorScheme;const n=tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.first_name;if(n)$('hello').textContent='Cześć, '+n+'!'}catch(e){}}
+render();
+if(ver('6.9'))try{tg.CloudStorage.getItem('krok',(err,v)=>{if(err||!v)return;try{const c=JSON.parse(v);if((c.t||0)>(st.t||0)){st=Object.assign(st,c);try{localStorage.setItem('krok',v)}catch(e){}queue=null;render()}}catch(e){}})}catch(e){}
+}
+</script>
+</body>
+</html>
